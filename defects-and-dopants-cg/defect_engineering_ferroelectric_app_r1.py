@@ -76,7 +76,7 @@ from collections import defaultdict, Counter, deque
 from datetime import datetime
 from typing import List, Dict, Optional, Tuple, Union, Any, Set, Iterator
 from pathlib import Path
-from enum import Enum
+from enum import Enum, unique
 from dataclasses import dataclass, field
 from sklearn.linear_model import Ridge
 from sklearn.cluster import AgglomerativeClustering
@@ -831,6 +831,7 @@ def build_master_dataframe(file_records):
 # ============================================================================
 # ENHANCED ONTOLOGY & NLP REASONING SYSTEM (FERROELECTRIC DOMAIN)
 # ============================================================================
+@unique
 class ConceptType(Enum):
     MATERIAL = "material"
     DEFECT = "defect"
@@ -845,6 +846,7 @@ class ConceptType(Enum):
     GENERAL = "general"
 
 
+@unique
 class RelationshipType(Enum):
     SYNONYM = "synonym"
     HYPERNYM = "hypernym"
@@ -870,7 +872,6 @@ class RelationshipType(Enum):
     CORRECTS = "corrects"
     SELECTS = "selects"
     INITIATES = "initiates"
-    DRIVES = "drives"
     TRANSITIONS_TO = "transitions_to"
     REPLACES = "replaces"
     TRAINS = "trains"
@@ -1810,8 +1811,12 @@ def refine_ontology_from_scopus_csv(ontology: "FerroelectricOntology",
                          "perovskite", "fluorite"}
     DEFECT_KEYWORDS = {"oxygen vacancy", "defect dipole", "charged defect",
                        "vacancy cluster", "interstitial", "dopant"}
-    DOPANT_KEYWORDS = {"dopant", "aliovalent", "acceptor", "donor", "rare earth",
-                       "la", "y", "gd", "si", "al"}
+    # NOTE: bare element symbols (la/y/si/al) are intentionally excluded --
+    # matched as loose substrings they would tag ~13k unrelated keywords as
+    # DOPANT. Keep only descriptive dopant terms.
+    DOPANT_KEYWORDS = {"aliovalent", "acceptor dop", "donor dop", "rare earth",
+                       "rare-earth", "substitution", "alloying", "doping agent",
+                       "doped", "codop"}
     PHENOMENA_KEYWORDS = {"fatigue", "wake-up", "imprint", "polarization switching",
                           "phase transition", "domain wall pinning"}
     PROPERTY_KEYWORDS = {"coercive field", "remnant polarization", "leakage current",
@@ -7186,6 +7191,7 @@ def run_batch_analysis(
 # ============================================================================
 # LLM QUERY PANEL (Sidebar) and Q&A TAB (Main)
 # ============================================================================
+@unique
 class FerroProblem(Enum):
     DEFECT_CHEMISTRY = "defect_chemistry"               # Oxygen vacancies, defect dipoles, formation energies
     DOPING_AND_ALLOYING = "doping_and_alloying"         # Aliovalent dopants, HfO2/ZrO2 alloying, rare-earth doping

@@ -1,1 +1,1 @@
-
+( TITLE-ABS-KEY ( ( "defect*" W/5 "ferroelectric*" ) OR ( "vacancy*" W/5 "ferroelectric*" ) OR ( "doping" W/5 "ferroelectric*" ) OR ( "domain wall*" W/5 "stabil*" ) OR ( "domain wall*" W/5 "pin*" ) OR ( "fatigue" W/5 "ferroelectric*" ) OR ( "imprint" W/5 "ferroelectric*" ) OR ( "aging" W/5 "ferroelectric*" ) ) ) AND PUBYEAR > 2000
